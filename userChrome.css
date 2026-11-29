@@ -43,6 +43,8 @@
 
 
   /* ===== FIREFOX VARIABLES ============================================= */
+  
+  --color-accent-primary:  var(--accent)!important;
 
   /* Toolbar buttons (both names are set, Firefox versions differ) */
   --toolbarbutton-background-color:        transparent!important;
@@ -83,6 +85,12 @@
   /* Window */
   --tabpanel-background-color: var(--bg)!important;
   --chrome-content-separator-color: var(--bg)!important;
+  
+  /* Findbar */
+  --toolbar-background-color: var(--bg)!important;
+  --border-color-interactive: transparent!important;
+  --focus-outline-color: transparent!important;
+  
 }
 
 
@@ -152,11 +160,17 @@ menuitem[badge]::after,
   color: var(--text)!important;
 }
 .tab-close-button {
-  border-radius: 3px!important;
+  border-radius: 3px !important;
+  display: none !important;
 }
+
+.tabbrowser-tab:hover .tab-close-button {
+  display: block !important;
+}
+
 .tab-close-button:hover {
-  background-color: var(--danger-hover)!important;
-  color: var(--danger)!important;
+  background-color: var(--danger-hover, #c42b1c) !important;
+  color: var(--danger, #fff) !important;
 }
 #tabbrowser-tabs {
   --tab-min-width: 76px;
@@ -207,5 +221,14 @@ menuitem {
   &:where([_moz-menuactive]:not([disabled])) {
     color: var(--text)!important;
     background-color: var(--menu-active)!important;
+  }
+}
+
+
+/* Findbar */
+.findbar-textbox {
+  &[status="notfound"] {
+    background-color: var(--danger-hover)!important;
+    color: inherit;
   }
 }
