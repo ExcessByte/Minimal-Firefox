@@ -71,7 +71,7 @@ This should show the compact one-line layout, the reduced toolbar height, and se
 This should show the tab widths, selected tab color, centered URL bar text, and the smaller controls around the address bar.
 
 ![Firefox tabs and URL bar](screenshots/toolbar-empty.png)
-![Firefox tabs and URL bar](screenshots/toolbar-empty.png)
+![Firefox tabs and URL bar](screenshots/toolbar-full.png)
 
 ### Menus and panels
 
