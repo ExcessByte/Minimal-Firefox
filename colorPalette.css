@@ -1,0 +1,20 @@
+:root {
+  --bg:        #1a1625;   /* window, toolbar, active tab */
+  --surface:   #140f1d;   /* urlbar */
+  --overlay:   #100c18;   /* panels, menus, focused urlbar */
+  --edge:      #0b0810;   /* hard separators */
+
+  /* Text */
+  --text:      #c9bfe0;
+  --text-dim:  color-mix(in oklab, var(--text) 80%,  transparent);
+  --muted:     #8173a0;
+
+  /* Colors */
+  --accent:    #a98bf5;   /* tabs, toolbar buttons, urlbar */
+  --accent-2:  #c792ea;   /* menus and panels */
+  --danger:    #eb6f92;   /* tab close button */
+
+  --tint-low:  8%;
+  --tint-mid:  14%;
+  --tint-high: 24%;
+}

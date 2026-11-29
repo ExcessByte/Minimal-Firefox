@@ -1,0 +1,211 @@
+@import url("colorPalette.css");
+:root {
+  /* ===== DERIVED (no need to edit) ===================================== */
+    /* Text */
+  --text-dim:  color-mix(in oklab,
+  var(--text) 80%,
+  transparent);
+
+  /* States from --accent */
+  --state-rest:     color-mix(in oklab,
+  var(--accent) var(--tint-low),
+  transparent);
+  --state-hover:    color-mix(in oklab,
+  var(--accent) var(--tint-mid),
+  transparent);
+  --state-active:   color-mix(in oklab,
+  var(--accent) var(--tint-high),
+  transparent);
+
+  /* States from --accent-2 */
+  --menu-hover:     color-mix(in oklab,
+  var(--accent-2) var(--tint-mid),
+  transparent);
+  --menu-active:    color-mix(in oklab,
+  var(--accent-2) var(--tint-high),
+  transparent);
+
+  /* Danger state */
+  --danger-hover:   color-mix(in oklab,
+  var(--danger) var(--tint-high),
+  transparent);
+
+  /* Borders */
+  --line-soft:      color-mix(in oklab,
+  var(--accent-2) 20%,
+  transparent);
+  --line-strong:    color-mix(in oklab,
+  var(--accent-2) 35%,
+  transparent);
+  --line-focus:     color-mix(in oklab,
+  var(--accent)   45%,
+  transparent);
+
+
+  /* ===== FIREFOX VARIABLES ============================================= */
+
+  /* Toolbar buttons (both names are set, Firefox versions differ) */
+  --toolbarbutton-background-color:        transparent!important;
+  --toolbarbutton-background-color-hover:  var(--state-hover)!important;
+  --toolbarbutton-background-color-active: var(--state-active)!important;
+  --toolbarbutton-hover-background:        var(--state-hover)!important;
+  --toolbarbutton-active-background:       var(--state-active)!important;
+
+  /* Radii */
+  --border-radius-xlarge: 4px!important;
+  --urlbar-inner-border-radius: 4px!important;
+
+  /* Urlbar (both focus-border names are set, Firefox versions differ) */
+  --toolbar-field-border-color-focus: transparent!important;
+  --toolbar-field-focus-border-color: var(--line-focus)!important;
+  --toolbar-field-background-color: var(--surface)!important;
+  --toolbar-field-background-color-focus: var(--overlay)!important;
+  --toolbar-field-color: var(--text)!important;
+  --toolbar-field-focus-color: var(--text)!important;
+  --urlbarview-padding: 6px!important;
+  --urlbarview-background-color-selected: var(--menu-active)!important;
+  --urlbarview-background-color-hover: var(--menu-hover)!important;
+  
+  /* Tabs */
+  --tab-text-color: var(--text-dim)!important;
+  --tab-text-color-hover: var(--text-dim)!important;
+  --tab-text-color-selected: var(--text)!important;
+    
+  /* Panels */
+  --panel-background-color: var(--overlay)!important;
+  --panel-menuitem-border-radius: 4px!important;
+  --panel-border-radius: 6px!important;
+  --button-background-color-menu-hover: var(--menu-hover)!important;
+  --button-background-color-menu-active: var(--menu-active)!important;
+  --popup-border-color: var(--line-strong)!important;
+  --panel-separator-color: var(--line-soft)!important;
+
+  /* Window */
+  --tabpanel-background-color: var(--bg)!important;
+  --chrome-content-separator-color: var(--bg)!important;
+}
+
+
+/* ==========================================================================
+   HIDDEN ELEMENTS
+   ========================================================================== */
+.titlebar-buttonbox-container,
+spacer[part="overflow-start-indicator"],
+spacer[part="overflow-end-indicator"],
+#scrollbutton-up,
+#scrollbutton-down,
+.urlbarView-type-icon,
+.urlbarView-url,
+.urlbar-go-button,
+menuitem[badge]::after,
+.searchmode-switcher,
+#star-button-box,
+.urlbarView-row[type="dynamic"],
+#trustpanel-graphic-section,
+#appMenu-help-button2,
+#nav-bar toolbarspring,
+#toolbar-menubar[inactive="true"] {
+  display: none !important;
+}
+
+
+/* ==========================================================================
+   LAYOUT
+   ========================================================================== */
+#navigator-toolbox {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+
+/* ==========================================================================
+   TOP BAR
+   ========================================================================== */
+.browser-titlebar:-moz-window-inactive {
+  opacity: 1 !important;
+}
+.browser-toolbar {
+  background-color: var(--bg)!important;
+  color: var(--text)!important;
+}
+
+
+/* ==========================================================================
+   TABS
+   ========================================================================== */
+.tab-background {
+  --tab-background-color:          var(--state-rest)!important;
+  --tab-background-color-hover:    var(--state-hover)!important;
+  --tab-background-color-selected: var(--state-active)!important;
+}
+.tabbrowser-tab:hover:not([selected]):not([multiselected]) .tab-background {
+  background-color: var(--state-hover)!important;
+}
+.tabbrowser-tab:is([selected],
+[multiselected]) .tab-background,
+.tab-background:is([selected],
+[multiselected]) {
+  background-color: var(--state-active)!important;
+}
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--text)!important;
+}
+.tab-close-button {
+  border-radius: 3px!important;
+}
+.tab-close-button:hover {
+  background-color: var(--danger-hover)!important;
+  color: var(--danger)!important;
+}
+#tabbrowser-tabs {
+  --tab-min-width: 76px;
+  --tab-max-width: 175px!important;
+  margin-left: 2px!important;
+}
+
+/* ==========================================================================
+   URLBAR
+   ========================================================================== */
+.identity-box-button,
+#trust-icon-container,
+#tracking-protection-icon-container {
+  --urlbar-box-background-color-hover:  var(--state-hover)!important;
+  --urlbar-box-background-color-active: var(--state-active)!important;
+}
+.urlbar-input {
+  text-align: center!important;
+}
+
+
+/* ==========================================================================
+   PANELS
+   ========================================================================== */
+.panel-no-padding {
+  margin: 2px -8px!important;
+}
+:is(menupopup,
+panel):where(:not([type="arrow"])) {
+  --panel-icon-fill: var(--accent-2)!important;
+  --panel-background-color: var(--overlay)!important;
+  --panel-text-color: var(--text)!important;
+  --panel-border-radius: 6px;
+}
+#appMenu-zoomReduce-button2,
+#appMenu-zoomEnlarge-button2 {
+  & > .toolbarbutton-icon {
+    border-radius: 6px!important;
+  }
+}
+
+
+/* ==========================================================================
+   MENUS
+   ========================================================================== */
+menu,
+menuitem {
+  &:where([_moz-menuactive]:not([disabled])) {
+    color: var(--text)!important;
+    background-color: var(--menu-active)!important;
+  }
+}

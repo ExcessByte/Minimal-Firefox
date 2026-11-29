@@ -1,0 +1,11 @@
+@import url("colorPalette.css");
+
+@-moz-document
+  url("about:blank"),
+  url("about:newtab"),
+  url("about:home") {
+
+  html, body {
+    background-color: var(--bg) !important;
+  }
+}
