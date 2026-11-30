@@ -1,7 +1,39 @@
 @import url("colorPalette.css");
 
-@-moz-document url("about:blank"), url("about:newtab"), url("about:home") {
-  html, body {
+@-moz-document url-prefix("about:") {
+  :root, html, body {
     background-color: var(--bg) !important;
+  }
+}
+
+@-moz-document url-prefix("about:") {
+  :root, :host {
+    --page-nav-button-border-radius: 4px!important;
+    --border-radius-circle: 6px!important;
+    --button-background-color: transparent!important;
+    --button-background-color-hover: var(--state-hover)!important;
+    --button-background-color-primary: var(--state-active)!important;
+    --button-text-color-primary: var(--text)!important;
+    --button-text-color-ghost: var(--text-dim)!important;
+    --background-color-box: var(--state-rest)!important;
+    --button-background-color-hover: var(--menu-hover)!important;
+    --button-background-color-active: var(--menu-active)!important;
+    --border-color-interactive: var(--line-strong)!important;
+    --border-color: var(--line-soft)!important;
+    --border-radius-xsmall: 4px!important;
+        --border-radius-small: 6px!important;
+        --border-radius-medium: 6px!important;
+        --border-radius-xlarge: 6px!important;
+    --border-radius-large: 12px!important;
+    font-family: FantasqueSansM Nerd Font Propo!important;
+  }
+  * {
+    text-decoration: none!important;
+  }
+  #search-container {
+    background-color: var(--bg)!important;
+  }
+  #policies-container-content, #supportFirefoxPromo, .description {
+    display: none!important;
   }
 }

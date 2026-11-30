@@ -1,49 +1,7 @@
 @import url("colorPalette.css");
 :root {
-  /* ===== DERIVED (no need to edit) ===================================== */
-    /* Text */
-  --text-dim:  color-mix(in oklab,
-  var(--text) 80%,
-  transparent);
-
-  /* States from --accent */
-  --state-rest:     color-mix(in oklab,
-  var(--accent) var(--tint-low),
-  transparent);
-  --state-hover:    color-mix(in oklab,
-  var(--accent) var(--tint-mid),
-  transparent);
-  --state-active:   color-mix(in oklab,
-  var(--accent) var(--tint-high),
-  transparent);
-
-  /* States from --accent-2 */
-  --menu-hover:     color-mix(in oklab,
-  var(--accent-2) var(--tint-mid),
-  transparent);
-  --menu-active:    color-mix(in oklab,
-  var(--accent-2) var(--tint-high),
-  transparent);
-
-  /* Danger state */
-  --danger-hover:   color-mix(in oklab,
-  var(--danger) var(--tint-high),
-  transparent);
-
-  /* Borders */
-  --line-soft:      color-mix(in oklab,
-  var(--accent-2) 20%,
-  transparent);
-  --line-strong:    color-mix(in oklab,
-  var(--accent-2) 35%,
-  transparent);
-  --line-focus:     color-mix(in oklab,
-  var(--accent)   45%,
-  transparent);
-
-
   /* ===== FIREFOX VARIABLES ============================================= */
-  
+
   --color-accent-primary:  var(--accent)!important;
 
   /* Toolbar buttons (both names are set, Firefox versions differ) */
@@ -67,12 +25,12 @@
   --urlbarview-padding: 6px!important;
   --urlbarview-background-color-selected: var(--menu-active)!important;
   --urlbarview-background-color-hover: var(--menu-hover)!important;
-  
+
   /* Tabs */
   --tab-text-color: var(--text-dim)!important;
   --tab-text-color-hover: var(--text-dim)!important;
   --tab-text-color-selected: var(--text)!important;
-    
+
   /* Panels */
   --panel-background-color: var(--overlay)!important;
   --panel-menuitem-border-radius: 4px!important;
@@ -85,12 +43,12 @@
   /* Window */
   --tabpanel-background-color: var(--bg)!important;
   --chrome-content-separator-color: var(--bg)!important;
-  
+
   /* Findbar */
   --toolbar-background-color: var(--bg)!important;
   --border-color-interactive: transparent!important;
   --focus-outline-color: transparent!important;
-  
+
 }
 
 
@@ -232,3 +190,25 @@ menuitem {
     color: inherit;
   }
 }
+
+/*Animations*/
+
+@keyframes tab-expand-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+#tabbrowser-tabpanels .deck-selected {
+  animation: tab-expand-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+#tabbrowser-tabpanels { overflow: hidden; }

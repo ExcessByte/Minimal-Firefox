@@ -17,4 +17,45 @@
   --tint-low:  8%;
   --tint-mid:  14%;
   --tint-high: 24%;
+
+  /* ===== DERIVED (no need to edit) ===================================== */
+    /* Text */
+  --text-dim:  color-mix(in oklab,
+  var(--text) 80%,
+  transparent);
+
+  /* States from --accent */
+  --state-rest:     color-mix(in oklab,
+  var(--accent) var(--tint-low),
+  transparent);
+  --state-hover:    color-mix(in oklab,
+  var(--accent) var(--tint-mid),
+  transparent);
+  --state-active:   color-mix(in oklab,
+  var(--accent) var(--tint-high),
+  transparent);
+
+  /* States from --accent-2 */
+  --menu-hover:     color-mix(in oklab,
+  var(--accent-2) var(--tint-mid),
+  transparent);
+  --menu-active:    color-mix(in oklab,
+  var(--accent-2) var(--tint-high),
+  transparent);
+
+  /* Danger state */
+  --danger-hover:   color-mix(in oklab,
+  var(--danger) var(--tint-high),
+  transparent);
+
+  /* Borders */
+  --line-soft:      color-mix(in oklab,
+  var(--accent-2) 20%,
+  transparent);
+  --line-strong:    color-mix(in oklab,
+  var(--accent-2) 35%,
+  transparent);
+  --line-focus:     color-mix(in oklab,
+  var(--accent)   45%,
+  transparent);
 }
